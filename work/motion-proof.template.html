@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>RewindTrail — The light table</title>
+<style>
+/*FONT_CSS*/
+:root{--paper:#f6f3eb;--ink:#1c2924;--muted:#526059;--edge:#c8cbbf;--red:#aa3827;--dark:#23332d;--amber:#795313;--green:#286049;--mono:Plex,monospace;--serif:Baskervville,Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.45 Barlow,system-ui,sans-serif}button,input{font:inherit}button{color:inherit;cursor:pointer}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #24618d;outline-offset:4px}button{touch-action:manipulation}button:disabled{cursor:default}button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.mono{font:500 11px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.shell{width:min(100%,1600px);margin:auto;padding:0 clamp(20px,4.3vw,76px);background:var(--paper)}header{height:70px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--edge)}.brand{display:flex;align-items:center;gap:9px;font-size:25px;font-weight:600;letter-spacing:-1.15px}.brand svg{width:30px;height:30px}.case-label{color:var(--muted);display:flex;align-items:center;gap:12px}.case-label b{background:#e5e6db;padding:5px 8px;color:var(--ink);font:inherit;font-size:10px}.desk{display:grid;grid-template-columns:minmax(260px,.65fr) minmax(0,1.35fr);gap:clamp(24px,4.5vw,84px);align-items:center;padding:clamp(20px,3.4vh,46px) 0}.copy{min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center}.eyebrow{color:var(--red);margin:0 0 clamp(16px,2.5vh,32px);display:flex;align-items:center;gap:10px}.eyebrow:before{content:'';width:26px;height:2px;background:var(--red)}h1{font:400 clamp(48px,5.4vw,82px)/.99 var(--serif);letter-spacing:-.043em;margin:0 0 18px;text-wrap:balance}.dek{font-size:clamp(17px,1.36vw,22px);line-height:1.38;color:#414d46;margin:0;max-width:34ch}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(24px,4vh,47px)}.action{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--edge);border-radius:3px;padding:0 14px;min-height:44px;background:transparent;font-weight:600;font-size:15px}.action.primary{background:var(--ink);color:#fff;border-color:var(--ink);min-width:132px}.action:hover{background:#e6e7dc}.action.primary:hover{background:#31473c}.action[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 -2px var(--ink)}
+.stage{position:relative;isolation:isolate;height:clamp(380px,55vh,580px);overflow:hidden;background:#e3e2d5;border:1px solid #c0c3b6;border-radius:2px}.layer{position:absolute;inset:0;visibility:hidden;pointer-events:none;opacity:0}.layer.active{pointer-events:auto}.matcap{position:absolute;inset:0;overflow:hidden}.matcap img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 57%;transform-origin:37% 68%}.matcap:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#17211a6b,transparent 30%)}.plate{position:absolute;bottom:18px;left:20px;color:white;margin:0}.material .idtag{position:absolute;top:19px;left:20px;color:#28372d;background:#fffdf0de;padding:5px 8px}.match{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.ticket{background:repeating-linear-gradient(90deg,#e2e3d9 0px,#e2e3d9 1px,transparent 1px,transparent 24px),#eaebe2;display:grid;place-items:center;padding:18px}.ticketpaper{position:relative;background:#fffdf5;width:min(84%,600px);padding:clamp(16px,2.5vw,42px);box-shadow:0 16px 30px #32423319,1px 2px 2px #32423322;border-left:4px solid #c7c2ac}.ticketpaper h2,.process h2,.lanehead h2{font:400 clamp(24px,2.9vw,42px)/1.1 var(--serif);letter-spacing:-.035em;margin:10px 0 13px}.stamp{display:flex;gap:12px;justify-content:space-between;border-bottom:1px solid var(--edge);padding-bottom:9px;color:var(--muted)}.stamp span:last-child{color:var(--red)}.fact{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:15px;border-bottom:1px solid #dddfd4;padding:6px 0}.fact strong{font:500 13px var(--mono)}.axis{position:relative;margin:24px 0 17px;height:13px;border-bottom:1px solid #5b635a;background:repeating-linear-gradient(to right,#62685d 0 1px,transparent 1px 5%);background-size:100% 5px;background-position:left bottom;background-repeat:no-repeat}.axis:before{content:'';position:absolute;top:0;bottom:-3px;left:var(--loc,16%);border-left:3px solid var(--red)}.axis .ends{position:absolute;top:16px;left:0;right:0;display:flex;justify-content:space-between;font:10px var(--mono);color:var(--muted)}.process{padding:clamp(19px,3vw,44px);display:flex;flex-direction:column;justify-content:center;background:linear-gradient(115deg,#e7e9dc,#faf7ee 55%,#e1e2d3)}.process .formula{font:400 clamp(36px,4.5vw,70px)/1.1 var(--serif);margin:7px 0 6px;letter-spacing:-.04em}.process .sub{margin:0;color:var(--muted);font-size:15px}.process .passes{display:flex;justify-content:space-between;margin-top:25px;border-top:1px solid var(--edge);padding-top:12px;gap:8px}.passes button{background:none;border:0;padding:3px 0;min-height:42px;font-size:15px;color:var(--muted);text-align:left}.passes button[aria-pressed=true]{color:var(--red);text-decoration:underline;text-underline-offset:5px}.passnumber{display:block;font:10px var(--mono);color:var(--muted)}
+.lanes{background:var(--dark);color:#fbfaef;padding:clamp(15px,2.2vw,36px);display:flex;flex-direction:column;justify-content:center}.lanehead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}.lanehead h2{margin:0}.lanehead .mono{color:#c0cebf}.roll{border:0;border-top:1px solid #59665f;background:transparent;width:100%;padding:10px 4px;display:grid;grid-template-columns:80px 1fr minmax(110px,.55fr);align-items:center;gap:14px;text-align:left;color:#f7f6ea}.roll:hover,.roll[aria-pressed=true]{background:#ffffff0c}.roll[aria-pressed=true] .rid{color:#ffe1ae}.rid{font:500 11px var(--mono)}.roll strong{font-weight:600;font-size:15px}.track{position:relative;background:#42564a;height:10px}.zone{position:absolute;top:0;bottom:0;left:0;width:var(--limit);background:#c58874}.tick{position:absolute;height:20px;border-left:2px solid #fff;top:-5px;left:12.5%}.uncertain .tick{border-left:2px dashed #ffda90}.tick.alt{left:87.5%}.inspector{padding:11px 14px;background:#f2efdf;margin:12px 0 0;color:var(--ink);border-left:3px solid #b48545}.inspector p{margin:3px 0;font-size:15px}.inspector strong{font-size:16px}.inspector .mono{font-size:10px;color:#525e52}.benchcaption{color:#c4cfc2;font-size:12px;margin:8px 0 0}.transport{border-top:1px solid var(--edge);padding:14px 0 0}.seek{display:flex;align-items:center;gap:15px;color:var(--muted)}.seek label{white-space:nowrap}.seek input{appearance:none;min-width:0;flex:1;cursor:pointer;height:26px;background:transparent;accent-color:var(--red);margin:0}.seek input::-webkit-slider-runnable-track{height:3px;background:linear-gradient(to right,var(--red) var(--percent,0%),#c7cabe var(--percent,0%))}.seek input::-moz-range-track{height:3px;background:#c7cabe}.seek input::-webkit-slider-thumb{appearance:none;width:13px;height:13px;background:var(--red);border-radius:50%;margin-top:-5px}.time{min-width:89px;text-align:right}.chapters{display:grid;grid-template-columns:repeat(4,1fr);margin-top:5px;gap:1px}.chapter{border:0;border-top:1px solid var(--edge);padding:10px 10px 12px 0;cursor:pointer;text-align:left;background:none;display:flex;gap:12px;align-items:baseline;min-height:48px}.chapter[aria-current=step]{border-top:2px solid var(--red);padding-top:9px}.chapter .num{color:var(--muted);font:10px var(--mono)}.chapter[aria-current=step] .num{color:var(--red)}.chapter .name{font-size:17px;font-weight:600}.chapter:hover .name{text-decoration:underline}.footer{margin-top:10px;padding-bottom:16px}.footer details{border-top:1px solid var(--edge);padding:12px 0 0;color:var(--muted)}summary{cursor:pointer;width:fit-content;font-size:14px;font-weight:600;min-height:32px}details p{max-width:70ch;font-size:15px;margin:5px 0}.scrollspace{height:0}.scrolling .shell{position:sticky;top:0}.scrolling .scrollspace{height:180vh}.scrolling .footer{display:none}
+@media(max-width:760px){header{height:54px}.brand{font-size:21px;gap:5px}.brand svg{width:26px}.case-label{gap:6px}.case-label b{font-size:8px}.case-label .casenumber{display:none}.desk{grid-template-columns:1fr;gap:13px;padding:18px 0 12px}.copy{display:grid;grid-template-columns:1fr;justify-content:start}.eyebrow{font-size:9px;margin-bottom:6px}h1{font-size:clamp(36px,7vw,53px);margin:0 0 7px;line-height:1.02;text-wrap:initial}.dek{font-size:16px;line-height:1.28;max-width:60ch}.actions{margin-top:10px}.action{min-height:44px;font-size:14px}.stage{height:clamp(352px,42svh,440px)}.ticketpaper{width:90%;padding:19px}.process{padding:22px}.lanehead h2{font-size:24px}.lanes{padding:15px}.roll{grid-template-columns:52px 1fr 95px;gap:8px;padding:7px 0;min-height:44px}.roll strong{font-size:13px}.rid{font-size:10px}.lanehead .mono{font-size:9px}.inspector p,.inspector strong{font-size:13px}.inspector{margin-top:7px;padding:6px 10px}.benchcaption{font-size:11px}.transport{padding-top:7px}.seek{gap:8px}.seek label{font-size:9px}.time{font-size:9px;min-width:76px}.chapter{display:block;min-height:48px;padding-top:5px}.chapter[aria-current=step]{padding-top:4px}.chapter .num{font-size:9px;display:block}.chapter .name{font-size:13px;display:block}.footer{margin-top:0}.passes button{min-height:44px}.plate{bottom:12px;left:14px;font-size:9px}}
+@media(max-width:390px){.shell{padding-inline:14px}.mono{font-size:10px}.stamp{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div class="shell"><header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M30 24H12C-1 24-1 5 12 5S25 20 14 20 7 10 13 10 18 15 14 15" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>RewindTrail</div><div class="case-label mono"><span class="casenumber">RT–017</span><b>DEMO · SIMULATED DATA</b></div></header>
+<main><div class="desk"><div class="copy"><p class="eyebrow mono">The light table <span id="sceneNo">/ 01</span></p><h1 id="headline">Follow the splice.</h1><p class="dek" id="dek">A supplier splice crosses the full width of a parent roll. Follow the red tape through two rewinds to the three rolls held for shipment.</p><div class="actions"><button class="action primary" id="play"><svg id="playIcon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3l10 7-10 7z"/></svg><span>Play 12 seconds</span></button><button class="action" id="scroll" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M5 11l5 5 5-5"/></svg><span>Use scroll</span></button></div></div>
+<div class="stage" aria-label="Animated case exhibit">
+<section class="layer material active" aria-label="Parent roll"><div class="matcap"><img src="__IMAGE__" alt="Transparent packaging film with a red splice running across its width."></div><span class="mono idtag">Parent roll / P17</span><p class="mono plate">Inspection mark S1 · Full width</p></section>
+<section class="layer ticket" aria-label="Source ticket" inert><div class="ticketpaper"><div class="stamp mono"><span>Parent roll ticket</span><span>T17 v2</span></div><h2>Inspection mark S1</h2><div class="fact">Map M17 v1 · Parent P17 <strong>1,000 m</strong></div><div class="fact">From the original head <strong>160 m</strong></div><div class="axis"><div class="ends"><span>0</span><span>1,000 m</span></div></div></div></section>
+<section class="layer process" aria-label="Rewind calculation" inert><span class="mono" id="rewindSource">W1 v3 · 40 m head trim</span><h2 id="rewindTitle">Measure from the cut.</h2><div class="formula" id="formula">160 − 40 = 120 m</div><p class="sub" id="rewindDesc">960 m of film remains.</p><div class="axis" id="rewindAxis"><div class="ends"><span>0</span><span>960 m</span></div></div><div class="passes" aria-label="Calculation steps"><button data-pass="0"><span class="passnumber">01</span>Head trim</button><button data-pass="1"><span class="passnumber">02</span>Rewind one</button><button data-pass="2"><span class="passnumber">03</span>Rewind two</button></div></section>
+<section class="layer lanes" aria-label="Review daughter rolls" inert><div class="lanehead"><h2>Shipment review</h2><span class="mono">SL17 v2</span></div><div id="rolls" aria-label="Inspect a daughter roll"></div><div class="inspector" id="inspector" aria-live="polite"><span class="mono" id="tag"></span><p><strong id="finding"></strong></p><p id="sourceDetail"></p></div><p class="benchcaption">Shaded band = prohibited interval. Shipment quality approves disposition.</p></section>
+<svg class="match" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line id="trace" x1="5" y1="70" x2="82" y2="76" stroke="#b73e2c" stroke-width="3" vector-effect="non-scaling-stroke" opacity="0"/></svg>
+</div></div>
+<div class="transport"><div class="seek"><label for="scrub" class="mono">Sequence</label><input id="scrub" type="range" min="0" max="12" step="0.01" value="0" aria-label="Sequence time in seconds"><output class="time mono" id="time">0.0 / 12.0 s</output></div><nav class="chapters" aria-label="Jump to a chapter"><button class="chapter" data-chapter="0" aria-current="step"><span class="num">01</span><span class="name">Material</span></button><button class="chapter" data-chapter="1"><span class="num">02</span><span class="name">Source ticket</span></button><button class="chapter" data-chapter="2"><span class="num">03</span><span class="name">Rewinds</span></button><button class="chapter" data-chapter="3"><span class="num">04</span><span class="name">Findings</span></button></nav></div>
+<div class="footer"><details><summary>Read the case in full</summary><p>Parent P17 is 1,000 m long. Ticket T17 v2 and map M17 v1 place full-width splice S1 at 160 m from the head. Trimming 40 m from that end leaves a 960 m web. The splice measures 120 m from the retained head, 840 m after the first reversal and 120 m after the second.</p><p>A’s delivery tag confirms the reference end. Its rule prohibits a splice within 150 m, so A is restricted. B’s delivery tag confirms the same end, but its rule prohibits only the first 100 m. B passes this splice check. C’s delivery tag lacks an orientation mark. Its 120 m and 840 m readings fall on opposite sides of the 150 m boundary, so C stays unresolved. Shipment quality owns the final decision.</p></details></div></main></div><div class="scrollspace" aria-hidden="true"></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const clamp=(n,a=0,b=1)=>Math.min(b,Math.max(a,n));
+const ease=n=>{n=clamp(n);return n*n*(3-2*n)};
+const stages=[
+  ['Follow the splice.','A supplier splice crosses the full width of a parent roll. Follow the red tape through two rewinds to the three rolls held for shipment.'],
+  ['Where is zero?','The parent ticket records 160 metres. The inspection map supplies the origin: the original head of the roll.'],
+  ['Turn the ruler.','Trim 40 metres from the head. Each rewind reverses the reference end. The same splice now reads 840 metres, then 120.'],
+  ['Which roll is held?','All three inherit the splice. Select a daughter roll to inspect its delivery tag and the customer’s prohibited interval.']
+];
+const passes=[
+ ['W1 v3 · Head trim','Measure from the cut.','160 − 40 = 120 m','960 m of film remains.',.125],
+ ['W1 v3 · First reversal','Read from the other end.','960 − 120 = 840 m','The mark is 840 m from the new reference end.',.875],
+ ['W2 v1 · Second reversal','Return to the first end.','960 − 840 = 120 m','120 m is valid where the delivery tag confirms this end.',.125]
+];
+const rolls=[
+ {id:'A',status:'Restricted',limit:150,tag:'DA v1 · AL v4',finding:'120 m falls inside the first 150 m.',detail:'The delivery-end mark is confirmed. Keep A held under this rule.'},
+ {id:'B',status:'Outside this rule',limit:100,tag:'DB v2 · BE v2',finding:'120 m is outside the first 100 m.',detail:'This splice check is clear. Shipment quality owns the release decision.'},
+ {id:'C',status:'Unresolved',limit:150,tag:'DC v1 · AL v4',finding:'Two possible readings: 120 m or 840 m.',detail:'The delivery-end mark is missing. Request the marked ticket and keep C open.'}
+];
+const times=[0,2.35,5.1,8.45],chapterStops=[0,3.25,5.8,10.9],passTimes=[5.8,6.85,7.92];
+const layers=$$('.layer'),chapterButtons=$$('.chapter'),passButtons=$$('[data-pass]');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let t=0,playing=false,scrolling=false,frame=0,previousTime=0,stage=-1,pass=-1,selected=2,drawnRoll=-1;
+const rollBtns=rolls.map((r,i)=>{
+ const b=document.createElement('button'); b.type='button'; b.className='roll'+(i===2?' uncertain':'');
+ b.innerHTML='<span class="rid">Roll '+r.id+'</span><span class="track" aria-hidden="true"><span class="zone"></span><span class="tick"></span>'+(i===2?'<span class="tick alt"></span>':'')+'</span><strong>'+r.status+'</strong>';
+ b.style.setProperty('--limit',100*r.limit/960+'%');b.setAttribute('aria-label','Inspect roll '+r.id+', '+r.status);
+ b.addEventListener('click',()=>{pause();exitScroll();selected=i;setTime(Math.max(t,10.9))});
+ $('#rolls').appendChild(b);return b;
+});
+function drawRoll(i){
+ if(i===drawnRoll)return;drawnRoll=i;const r=rolls[i];rollBtns.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ $('#tag').textContent='Roll '+r.id+' / '+r.tag;$('#finding').textContent=r.finding;$('#sourceDetail').textContent=r.detail;
+}
+function setTime(v){
+ t=clamp(v,0,12);const rm=reduced.matches;
+ let next=times.reduce((best,s,i)=>t>=s?i:best,0);
+ if(stage!==next){
+   stage=next;$('#headline').textContent=stages[stage][0];$('#dek').textContent=stages[stage][1];$('#sceneNo').textContent='/ 0'+(stage+1);
+   layers.forEach((l,i)=>{l.classList.toggle('active',i===stage);l.inert=i!==stage;l.setAttribute('aria-hidden',String(i!==stage))});
+   chapterButtons.forEach((b,i)=>{if(i===stage)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+ }
+ layers.forEach((l,i)=>{const a=rm?Number(i===stage):((i===0?1:ease((t-times[i]+.3)/.6))*(i===3?1:1-ease((t-times[i+1]+.3)/.6)));l.style.opacity=a;l.style.visibility=a>0?'visible':'hidden'});
+ const p=t<6.35?0:t<7.48?1:2;
+ if(p!==pass){pass=p;let a=passes[p];$('#rewindSource').textContent=a[0];$('#rewindTitle').textContent=a[1];$('#formula').textContent=a[2];$('#rewindDesc').textContent=a[3];passButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(p===i)))}
+ let pos=rm?passes[p][4]:.125+.75*ease((t-6.15)/.42)-.75*ease((t-7.28)/.42);
+ $('#rewindAxis').style.setProperty('--loc',100*pos+'%');
+ if(t<2.75){const zoom=rm?0:ease(t/2.5);$('.matcap img').style.transform='scale('+(1+.13*zoom)+') translateY('+(-2*zoom)+'%)'}
+ const m=ease((t-1.65)/1.2), trace=$('#trace');
+ // Carry the red splice into the exact location of the tick on the source ruler.
+ if(!rm && t>1.2 && t<3.35){
+  const stageBox=$('.stage').getBoundingClientRect(),axis=$('.ticket .axis').getBoundingClientRect();
+  const ax=100*(axis.left-stageBox.left+axis.width*.16)/stageBox.width, ay=100*(axis.top-stageBox.top)/stageBox.height;
+  const photo=$('.matcap img').getBoundingClientRect();
+  const cover=Math.max(photo.width/1536,photo.height/1024);
+  const left=photo.left-stageBox.left+(photo.width-1536*cover)*.5;
+  const top=photo.top-stageBox.top+(photo.height-1024*cover)*.57;
+  const imageX=pixel=>100*(left+pixel*cover)/stageBox.width;
+  const imageY=pixel=>100*(top+pixel*cover)/stageBox.height;
+  const mix=(a,b)=>a+(b-a)*m;
+  for(const [attr,val] of Object.entries({x1:mix(imageX(12),ax),y1:mix(imageY(660),ay),x2:mix(imageX(1180),ax),y2:mix(imageY(742),ay+3.2)}))trace.setAttribute(attr,val);
+  trace.style.opacity=ease((t-1.25)/.35)*(1-ease((t-2.85)/.40));
+ } else trace.style.opacity=0;
+ if(next===3)drawRoll(t<10.25?0:selected);
+ $('#scrub').value=t;$('#scrub').setAttribute('aria-valuetext',t.toFixed(1)+' seconds, '+stages[stage][0]);$('#scrub').style.setProperty('--percent',100*t/12+'%');$('#time').textContent=t.toFixed(1)+' / 12.0 s';
+ if(!playing)playLabel();
+}
+function playLabel(){const name=playing?'Pause':t>=11.999?'Replay':t===0?'Play 12 seconds':'Resume';$('#play span').textContent=name;$('#playIcon').innerHTML=playing?'<path d="M7 4v12M13 4v12"/>':'<path d="M6 3l10 7-10 7z"/>';}
+function pause(){playing=false;cancelAnimationFrame(frame);playLabel()}
+function tick(now){if(!playing)return;const delta=(now-previousTime)/1000;previousTime=now;setTime(t+delta);if(t>=12){pause();return}frame=requestAnimationFrame(tick)}
+function play(){if(playing){pause();return}exitScroll();if(t>=11.999){selected=2;setTime(0)}playing=true;playLabel();previousTime=performance.now();frame=requestAnimationFrame(tick)}
+let startY=0,travel=0;
+function scrollFits(){return window.innerHeight>=$('.shell').offsetHeight-$('.footer').offsetHeight+4}
+function refreshScrollButton(){if(!scrolling){$('#scroll').hidden=!scrollFits();$('#scroll').style.display=scrollFits()?'':'none'}}
+function exitScroll(){if(!scrolling)return;scrolling=false;document.body.classList.remove('scrolling');$('#scroll').setAttribute('aria-pressed','false');$('#scroll span').textContent='Use scroll';window.scrollTo(0,0);refreshScrollButton()}
+function enterScroll(){pause();if(scrolling){exitScroll();return}scrolling=true;document.body.classList.add('scrolling');$('#scroll').setAttribute('aria-pressed','true');$('#scroll span').textContent='Exit scroll';startY=0;travel=Math.max(1,document.documentElement.scrollHeight-innerHeight);window.scrollTo(0,t/12*travel)}
+function jump(v){pause();if(scrolling)window.scrollTo(0,v/12*travel);setTime(v)}
+$('#play').addEventListener('click',play);$('#scroll').addEventListener('click',enterScroll);
+chapterButtons.forEach((b,i)=>b.addEventListener('click',()=>{if(i===3)selected=2;jump(chapterStops[i])}));
+passButtons.forEach((b,i)=>b.addEventListener('click',()=>jump(passTimes[i])));
+$('#scrub').addEventListener('input',e=>jump(+e.currentTarget.value));
+addEventListener('scroll',()=>{if(scrolling)setTime(12*clamp((scrollY-startY)/travel))},{passive:true});
+addEventListener('resize',()=>{if(scrolling){exitScroll()}refreshScrollButton()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});reduced.addEventListener('change',()=>{pause();setTime(t)});
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ if(e.key==='Escape'&&scrolling){exitScroll();return}if(e.target.closest('button,input,summary,details'))return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();jump(chapterStops[clamp(stage+(e.key==='ArrowRight'?1:-1),0,3)])}
+ if(e.code==='Space'){e.preventDefault();play()}
+});
+setTime(0);refreshScrollButton();document.fonts.ready.then(refreshScrollButton);
+</script></body></html>

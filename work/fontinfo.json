@@ -1,0 +1,98 @@
+[
+  {
+    "name": "Baskervville-Italic[wght].ttf",
+    "path": "ofl/baskervville/Baskervville-Italic[wght].ttf",
+    "sha": "357510874783a3d8aae4314a893cde96e219a69c",
+    "size": 114676,
+    "url": "https://api.github.com/repos/google/fonts/contents/ofl/baskervville/Baskervville-Italic[wght].ttf?ref=main",
+    "html_url": "https://github.com/google/fonts/blob/main/ofl/baskervville/Baskervville-Italic[wght].ttf",
+    "git_url": "https://api.github.com/repos/google/fonts/git/blobs/357510874783a3d8aae4314a893cde96e219a69c",
+    "download_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/baskervville/Baskervville-Italic%5Bwght%5D.ttf",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/google/fonts/contents/ofl/baskervville/Baskervville-Italic[wght].ttf?ref=main",
+      "git": "https://api.github.com/repos/google/fonts/git/blobs/357510874783a3d8aae4314a893cde96e219a69c",
+      "html": "https://github.com/google/fonts/blob/main/ofl/baskervville/Baskervville-Italic[wght].ttf"
+    }
+  },
+  {
+    "name": "Baskervville[wght].ttf",
+    "path": "ofl/baskervville/Baskervville[wght].ttf",
+    "sha": "2238b4121cc4805b286aa1ef404098f62e772699",
+    "size": 140076,
+    "url": "https://api.github.com/repos/google/fonts/contents/ofl/baskervville/Baskervville[wght].ttf?ref=main",
+    "html_url": "https://github.com/google/fonts/blob/main/ofl/baskervville/Baskervville[wght].ttf",
+    "git_url": "https://api.github.com/repos/google/fonts/git/blobs/2238b4121cc4805b286aa1ef404098f62e772699",
+    "download_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/baskervville/Baskervville%5Bwght%5D.ttf",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/google/fonts/contents/ofl/baskervville/Baskervville[wght].ttf?ref=main",
+      "git": "https://api.github.com/repos/google/fonts/git/blobs/2238b4121cc4805b286aa1ef404098f62e772699",
+      "html": "https://github.com/google/fonts/blob/main/ofl/baskervville/Baskervville[wght].ttf"
+    }
+  },
+  {
+    "name": "METADATA.pb",
+    "path": "ofl/baskervville/METADATA.pb",
+    "sha": "011d01b54d490f235f0f6936b7c96f08e2719e10",
+    "size": 1293,
+    "url": "https://api.github.com/repos/google/fonts/contents/ofl/baskervville/METADATA.pb?ref=main",
+    "html_url": "https://github.com/google/fonts/blob/main/ofl/baskervville/METADATA.pb",
+    "git_url": "https://api.github.com/repos/google/fonts/git/blobs/011d01b54d490f235f0f6936b7c96f08e2719e10",
+    "download_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/baskervville/METADATA.pb",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/google/fonts/contents/ofl/baskervville/METADATA.pb?ref=main",
+      "git": "https://api.github.com/repos/google/fonts/git/blobs/011d01b54d490f235f0f6936b7c96f08e2719e10",
+      "html": "https://github.com/google/fonts/blob/main/ofl/baskervville/METADATA.pb"
+    }
+  },
+  {
+    "name": "OFL.txt",
+    "path": "ofl/baskervville/OFL.txt",
+    "sha": "8190b39d702997d3ed2a7b9fa002bf3abc99e465",
+    "size": 4401,
+    "url": "https://api.github.com/repos/google/fonts/contents/ofl/baskervville/OFL.txt?ref=main",
+    "html_url": "https://github.com/google/fonts/blob/main/ofl/baskervville/OFL.txt",
+    "git_url": "https://api.github.com/repos/google/fonts/git/blobs/8190b39d702997d3ed2a7b9fa002bf3abc99e465",
+    "download_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/baskervville/OFL.txt",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/google/fonts/contents/ofl/baskervville/OFL.txt?ref=main",
+      "git": "https://api.github.com/repos/google/fonts/git/blobs/8190b39d702997d3ed2a7b9fa002bf3abc99e465",
+      "html": "https://github.com/google/fonts/blob/main/ofl/baskervville/OFL.txt"
+    }
+  },
+  {
+    "name": "article",
+    "path": "ofl/baskervville/article",
+    "sha": "41364bb60114a4e52b26171b244e5cedfc8b7bb4",
+    "size": 0,
+    "url": "https://api.github.com/repos/google/fonts/contents/ofl/baskervville/article?ref=main",
+    "html_url": "https://github.com/google/fonts/tree/main/ofl/baskervville/article",
+    "git_url": "https://api.github.com/repos/google/fonts/git/trees/41364bb60114a4e52b26171b244e5cedfc8b7bb4",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/google/fonts/contents/ofl/baskervville/article?ref=main",
+      "git": "https://api.github.com/repos/google/fonts/git/trees/41364bb60114a4e52b26171b244e5cedfc8b7bb4",
+      "html": "https://github.com/google/fonts/tree/main/ofl/baskervville/article"
+    }
+  },
+  {
+    "name": "upstream_info.md",
+    "path": "ofl/baskervville/upstream_info.md",
+    "sha": "b592fcd0e5d20c777bd056ff2688773b2c6d03e9",
+    "size": 3924,
+    "url": "https://api.github.com/repos/google/fonts/contents/ofl/baskervville/upstream_info.md?ref=main",
+    "html_url": "https://github.com/google/fonts/blob/main/ofl/baskervville/upstream_info.md",
+    "git_url": "https://api.github.com/repos/google/fonts/git/blobs/b592fcd0e5d20c777bd056ff2688773b2c6d03e9",
+    "download_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/baskervville/upstream_info.md",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/google/fonts/contents/ofl/baskervville/upstream_info.md?ref=main",
+      "git": "https://api.github.com/repos/google/fonts/git/blobs/b592fcd0e5d20c777bd056ff2688773b2c6d03e9",
+      "html": "https://github.com/google/fonts/blob/main/ofl/baskervville/upstream_info.md"
+    }
+  }
+]

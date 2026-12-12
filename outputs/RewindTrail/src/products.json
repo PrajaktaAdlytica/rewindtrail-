@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "parent-roll-map",
+    "name": "Parent Roll Map",
+    "title": "Give the parent splice a known starting point.",
+    "lead": "A mark at 160 m is useful only when the ticket tells you where counting began. Bring the ticket and the inspection mark into one source view before tracing the daughter rolls.",
+    "steps": [
+      [
+        "Read the ticket.",
+        "The roll genealogy lead identifies the parent ID, reference end, unit, measured length and revision. The source stays available alongside the extracted values."
+      ],
+      [
+        "Place the mark.",
+        "Link inspection mark S1 to the parent map. Show the source coordinate and its origin. Keep conflicting values visible for review."
+      ],
+      [
+        "Pass the map forward.",
+        "A slitter quality engineer verifies the mapping. The resulting parent coordinate and source references feed Splice Disposition."
+      ]
+    ],
+    "case": "A roll ticket and a map agree on the defect ID but describe the origin differently."
+  },
+  {
+    "slug": "splice-disposition",
+    "name": "Splice Disposition",
+    "title": "Find the restriction that applies to this daughter roll.",
+    "lead": "Three rolls can share a splice and still require different decisions. Check the customer\u2019s restricted interval against the approved delivery-end coordinate for each shipment candidate.",
+    "steps": [
+      [
+        "Open the held queue.",
+        "See the child ID, matched order and customer rule revision."
+      ],
+      [
+        "Inspect the interval.",
+        "A confirmed coordinate inside a prohibited region produces a restricted finding. A coordinate outside the interval resolves this rule check. Incomplete orientation stays open."
+      ],
+      [
+        "Record the review.",
+        "Shipment quality confirms the finding or requests evidence. The case history preserves the person, source revision and reason."
+      ]
+    ],
+    "case": "Three candidates arrive together after two rewinds."
+  },
+  {
+    "slug": "rewind-reconciliation",
+    "name": "Rewind Reconciliation",
+    "title": "Find the turn that changed the reading.",
+    "lead": "Compare the two winding records, the head trim and the final delivery-end mark. When a direction cannot be established, keep the alternatives beside the source that could settle them.",
+    "steps": [
+      [
+        "Compare conventions.",
+        "Read each pass\u2019s direction and trim against its ticket revision. AI highlights a proposed convention change for the engineer to verify."
+      ],
+      [
+        "Try both origins.",
+        "A reversible ruler displays 120 m and 840 m on a 960 m length. The comparison is explicitly hypothetical while orientation is missing."
+      ],
+      [
+        "Resolve or assign.",
+        "Approve a supported convention or assign the missing delivery tag to the genealogy lead. Downstream shipment approval remains with shipment quality."
+      ]
+    ],
+    "case": "Daughter C\u2019s final ticket lacks a delivery-end arrow."
+  },
+  {
+    "slug": "customer-evidence",
+    "name": "Customer Evidence",
+    "title": "Show the customer how the reviewer reached the finding.",
+    "lead": "Assemble the rule revision, source coordinate and shipment review decision into a record another person can read.",
+    "steps": [
+      [
+        "Select the confirmed finding.",
+        "A named shipment reviewer confirms the scope and permitted export."
+      ],
+      [
+        "Read the chain of evidence.",
+        "See the parent ticket, map, rewind records, daughter tag, applicable rule, reviewer, timestamp and decision history."
+      ],
+      [
+        "Export with scope intact.",
+        "The fictional export carries its simulation label, confirmed findings and a separately identified open-items list. A reviewer can identify what still needs attention."
+      ]
+    ],
+    "case": "A customer asks why roll A was held while roll B passed this splice check."
+  }
+]

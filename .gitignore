@@ -1,0 +1,16 @@
+node_modules/
+_site/
+.data/
+.vercel/
+.env*
+*.sqlite*
+*.sb-*
+*.log
+__pycache__/
+.DS_Store
+work/final-qa/libs/
+work/media-tools/
+work/share.html
+work/shared.txt
+work/entry-extended/render
+work/entry-cut/render
