@@ -6,7 +6,7 @@ const groups={
  Products:[['All products','products'],...products.map(p=>[p.name,'products/'+p.slug])],
  Solutions:[['Operating scenarios','solutions'],['Why change','why-change'],['Platform','platform']],
  Resources:[['Resource library','resources'],['Three held rolls','resources/three-held-rolls'],['Evaluation scorecard','results'],['Review controls','trust']],
- Company:[['About','about'],['Contact','contact'],['Request a guided demo','request-demo']]
+ Company:[['About','about'],['Team','team'],['Contact','contact'],['Request a guided demo','request-demo']]
 };
 function header(){
  const groupsNav=Object.entries(groups).map(([group,items])=>`<details><summary>${group}</summary><div>${items.map(([title,path])=>link(title,path,'navitem')).join('')}</div></details>`).join('');
